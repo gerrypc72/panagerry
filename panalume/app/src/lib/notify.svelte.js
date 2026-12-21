@@ -29,8 +29,23 @@ export const attention = $state({ at: 0 });
 // (see navigate.svelte.js) follows a rename at once.
 const named = $state({ v: (() => { try { return localStorage.getItem('hd-screen-name') || ''; } catch { return ''; } })() });
 const fromUrl = (param('screen') || '').trim();
+// Panagerry: with no name set, an Echo recognises itself (Android, landscape screen shaped
+// like an Echo's: Spot 1:1, Show 5 2:1, Show 8 16:10), so nothing needs setting up.
+// Computers, iPads and phones get no automatic name.
+export const autoScreenName = (() => {
+  try {
+    if (!/Android/i.test(navigator.userAgent)) return '';
+    const w = Math.max(screen.width, screen.height), h = Math.min(screen.width, screen.height);
+    if (!h || screen.width < screen.height) return '';
+    const r = w / h;
+    if (Math.abs(r - 1) < 0.06) return 'spot';
+    if (Math.abs(r - 2) < 0.06) return 'show5';
+    if (Math.abs(r - 1.6) < 0.06) return 'show8';
+  } catch {}
+  return '';
+})();
 export function screenName() {
-  return fromUrl || named.v;
+  return fromUrl || named.v || autoScreenName;
 }
 export function setScreenName(v) {
   named.v = v || '';

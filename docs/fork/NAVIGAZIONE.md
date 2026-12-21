@@ -3,9 +3,21 @@
 Dalla versione 0.42.2. Un'automazione fa cambiare view a un Panagerry già aperto su uno schermo preciso,
 **sul posto**: senza ricaricare la pagina e senza aprirne una seconda sopra (niente `open_url` di Kiosk Satellite).
 
-## 1. Dare un nome allo schermo
+## 1. Nome dello schermo: automatico sugli Echo
 
-Ogni schermo risponde ai comandi mirati solo se ha un nome. Ci sono due modi per darglielo:
+Dalla 0.42.3 **gli Echo si riconoscono da soli e non c'è niente da impostare**.
+Uno schermo Android orizzontale con la forma di un Echo prende questo nome:
+
+| Forma dello schermo | Nome |
+|---|---|
+| 1:1 | `spot` |
+| 2:1 | `show5` |
+| 16:10 | `show8` |
+
+Computer, iPad e telefoni non hanno nome automatico.
+Due Echo dello stesso modello avrebbero lo stesso nome e risponderebbero entrambi: solo in quel caso serve dare un nome a mano.
+
+Per dare un nome diverso (vince su quello automatico) ci sono due modi:
 
 - **Editor:** Modifica › Layout › **This screen's name (for messages and navigation)**, per esempio `show8`.
   Il nome è salvato solo in quel browser/WebView (localStorage `hd-screen-name`). È lo stesso nome usato da `panalume_notify`.
@@ -87,10 +99,11 @@ la X al posto della matita per chi non è admin e le installazioni senza nome sc
 
 ## 5. Prova sullo Show 8
 
-1. Aggiorna l'add-on a 0.42.2. Lo Show 8 si ricarica da solo dopo l'aggiornamento.
-2. **Dai il nome allo schermo.** Sullo Show 8 (utente echo, admin): Modifica › Layout › This screen's name = `show8` › Fatto.
-   In alternativa aggiungi `?screen=show8` all'URL di Kiosk Satellite.
-3. Controlla **Home view on this screen only** (o la Home view del layout) e il ritorno dopo N minuti.
+1. Aggiorna l'add-on a 0.42.3. Lo Show 8 si ricarica da solo dopo l'aggiornamento.
+   Non serve impostare nulla: il suo nome automatico è `show8`.
+2. Se lo Show 8 non risponde, il riconoscimento non è riuscito. In quel caso imposta il nome a mano (sezione 1)
+   e segnala cosa mostra "This screen: W×H" nel pannello Layout.
+3. Facoltativo: controlla **Home view on this screen only** (o la Home view del layout) e il ritorno dopo N minuti.
 4. In HA: Strumenti per sviluppatori › **Eventi** › Tipo di evento `panagerry_navigate`, dati:
    ```yaml
    screen: show8

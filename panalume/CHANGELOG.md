@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.3
+
+- **Echo screens name themselves.** With no name set, an Android screen shaped like an Echo is `spot` (1:1), `show5` (2:1) or `show8` (16:10), so `panagerry_navigate`, `panalume_notify` and the select entities work with nothing to set up. A name in the Layout tab or `?screen=` still wins. Computers, iPads and phones get no automatic name.
+
 ## 0.42.2
 
 - **Change a screen's view from Home Assistant, in place.** A `panagerry_navigate` event (`screen`: a name, a list, or all; `view`: id or name, or `home`; optional `return_mins`, `0` = stay) switches the view on an open screen with no reload and no second page on top. Going back after the idle time always goes to that screen's own home view, never to the view that was sent. Missing views are ignored and logged in the browser console.
