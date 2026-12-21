@@ -43,7 +43,10 @@
   const split = $derived(!!sb && display === 'screen' && !app.editing && !preview && L.sidebar.scaling !== 'shared');
   const sideZ = $derived(split ? Math.min(fit, vh / sideContentH) : 1);
   const mainZ = $derived(split ? Math.min((available - sb * sideZ) / (L.width - sb), vh / mainContentH) : 1);
+  // Editing: the whole board and any card below or beside its frame, above the toolbar.
+  const editFit = $derived(Math.min(fit, (vh - 64) / (Math.max(L.height || 0, bottom(L.zones[app.view])) + 24)));
   const scale = $derived.by(() => {
+    if (app.editing && !preview) return app.editZoom ?? (L.height ? editFit : fit);
     if (split) return 1;
     if (preview) return Math.min(fit, 1);
     if (display === 'actual') return Math.min(fit, 1);
@@ -131,6 +134,11 @@
   const groupUp = (p) => (groupLift && p.group ? upBy(groupLift.get(p.group) || [], p.y) : 0);
   const mainH = $derived(Math.max(vh / scale / mainZ - tb, mainList.reduce((m, p) => Math.max(m, p.y + p.h), 0) - (lift?.total || 0) + (app.editing ? 400 : 20)));
   const sideH = $derived(Math.max(vh / scale / sideZ, sideList.reduce((m, p) => Math.max(m, p.y + p.h), 0) + 20));
+
+  // Panagerry: the toolbar's zoom buttons read the zoom in use and the "fit" zoom.
+  $effect(() => { app.editScale = scale; app.editFitScale = editFit; });
+  // Each view starts at the automatic zoom.
+  $effect(() => { app.view; untrack(() => (app.editZoom = null)); });
 
   // Starting to edit puts any cards hanging off the edge back inside for good.
   $effect(() => { if (app.editing) untrack(() => fitOverflow(layout())); });

@@ -189,6 +189,11 @@
           <button class:on={!!app.panel && side === s} title={app.panel && side === s ? 'Hide the panel' : `Panel on the ${s}`} aria-label={app.panel && side === s ? 'Hide the panel' : `Panel on the ${s}`} onclick={() => dock(s)}><Icon icon={ic} size="1.2em" /></button>
         {/each}
       </span>
+      <span class="zoom">
+        <button title="Zoom out" aria-label="Zoom out" onclick={() => (app.editZoom = Math.max(0.15, app.editScale / 1.25))}><Icon icon="mdi:magnify-minus-outline" size="1.2em" /></button>
+        <button class="pct" title="Show the whole view" onclick={() => (app.editZoom = app.editFitScale || null)}>{Math.round(app.editScale * 100)}%</button>
+        <button title="Zoom in" aria-label="Zoom in" onclick={() => (app.editZoom = Math.min(4, app.editScale * 1.25))}><Icon icon="mdi:magnify-plus-outline" size="1.2em" /></button>
+      </span>
       <span class="st">{app.saving ? 'Saving…' : app.dirty ? 'Unsaved' : 'Saved'}</span>
     </div>
   {/if}
@@ -233,6 +238,9 @@
   .bar button, .bar select { background: rgba(255,255,255,.07); border: 0; color: inherit; height: 36px; padding: 0 10px; border-radius: 10px; font: inherit; display: inline-flex; align-items: center; gap: 6px; }
   .bar button:disabled { opacity: .35; }
   .bar .done { background: var(--accent); color: #000; font-weight: 600; }
+  .zoom { display: inline-flex; gap: 2px; }
+  .bar .zoom button { padding: 0 8px; }
+  .bar .zoom .pct { min-width: 54px; justify-content: center; font-variant-numeric: tabular-nums; }
   .st { color: var(--muted); padding: 0 6px; min-width: 56px; }
   .edit-fab { position: fixed; top: calc(10px + var(--sa-top)); right: calc(10px + var(--sa-right)); z-index: 700; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.06); color: var(--muted); opacity: .25; display: grid; place-items: center; transition: opacity .2s; }
   .edit-fab:hover { opacity: 1; }

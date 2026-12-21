@@ -44,6 +44,7 @@ docs/fork/                questi documenti
 | 0.42.4 | `?diag` mostra anche dimensioni schermo del device e nome schermo (impostato o automatico). | `lib/diag.js` |
 | 0.42.5 | **Stato schermo in HA:** sullo stesso dispositivo MQTT, `sensor.panagerry_<schermo>_current_view` e `binary_sensor.panagerry_<schermo>_connected` (connectivity, diagnostica). | `server/screens.js` |
 | 0.42.6 | **Carta Media cover** (`media-cover`): copertina a tutta carta (nitida o sfocata), titolo (1–4 righe) e artista in basso o in alto, solo play/pausa in basso a destra con dimensione in px (`button_size`, 0 = nessun pulsante), niente nome del player. Titolo e artista seguono Main/Secondary text size. | `cards/MediaCover.svelte` (nuovo) |
+| 0.42.7 | **Zoom in modifica:** le board con schermo proprio si aprono intere (cornice e carte fuori cornice), non più ingrandite a tutta larghezza; nella barra di modifica zoom −/+ e percentuale (tocca = vedi tutta la view). `app.editZoom`/`editScale`/`editFitScale`; solo in modifica. | `components/Stage.svelte`, `App.svelte`, `lib/config.svelte.js` |
 
 ## Build in locale (Mac)
 

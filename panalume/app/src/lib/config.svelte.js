@@ -87,6 +87,12 @@ export const app = $state({
   multi: [], // extra indices selected (shift/ctrl-click or drag-select)
   single: false, // edit one card of a group on its own
   popup: null, // { cardId } | { entity }
+  // Panagerry: zoom while editing. editZoom null = automatic (a board with its own screen
+  // is shown whole, cards off its frame included; other views fill the width). editScale
+  // is the zoom in use, for the toolbar.
+  editZoom: null,
+  editScale: 1,
+  editFitScale: 1,
   dirty: false,
   saving: false,
   panel: null, // 'card' | 'theme' | 'views' | 'add'

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.7
+
+- **Zoom while editing.** A board with its own screen (Echo Show 5 portrait, Spot…) is no longer blown up to the full width while you edit it: it opens whole, frame and any card left below or beside it included. The toolbar has zoom out, zoom in and the zoom in use (tap it to see the whole view again). Each view starts at the automatic zoom; outside edit mode nothing changes.
+
 ## 0.42.6
 
 - **Media cover card.** A media player that's mostly artwork: the cover fills the card (sharp or blurred), the title (1–4 lines) and artist sit at the bottom or the top, and a single play / pause button stays in the bottom-right corner, its size set in pixels independently of the text. No player name and no other controls. Title and artist follow the card's Main and Secondary text size.
