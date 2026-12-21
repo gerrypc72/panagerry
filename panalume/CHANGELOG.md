@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.6
+
+- **Media cover card.** A media player that's mostly artwork: the cover fills the card (sharp or blurred), the title (1–4 lines) and artist sit at the bottom or the top, and a single play / pause button stays in the bottom-right corner, its size set in pixels independently of the text. No player name and no other controls. Title and artist follow the card's Main and Secondary text size.
+
 ## 0.42.5
 
 - **Screen status in Home Assistant.** Next to the View select, each named screen's device now has **Current view** (`sensor.panagerry_<screen>_current_view`, the view on screen, with history) and **Connected** (`binary_sensor.panagerry_<screen>_connected`, connectivity, diagnostic: off 20 s after the screen drops).

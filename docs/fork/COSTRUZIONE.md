@@ -43,6 +43,7 @@ docs/fork/                questi documenti
 | 0.42.3 | **Nome schermo automatico sugli Echo:** senza nome, uno schermo Android orizzontale 1:1 / 2:1 / 16:10 è `spot` / `show5` / `show8` (`autoScreenName` in `lib/notify.svelte.js`); il nome a mano o `?screen=` vince. | `lib/notify.svelte.js`, `components/Editor.svelte` |
 | 0.42.4 | `?diag` mostra anche dimensioni schermo del device e nome schermo (impostato o automatico). | `lib/diag.js` |
 | 0.42.5 | **Stato schermo in HA:** sullo stesso dispositivo MQTT, `sensor.panagerry_<schermo>_current_view` e `binary_sensor.panagerry_<schermo>_connected` (connectivity, diagnostica). | `server/screens.js` |
+| 0.42.6 | **Carta Media cover** (`media-cover`): copertina a tutta carta (nitida o sfocata), titolo (1–4 righe) e artista in basso o in alto, solo play/pausa in basso a destra con dimensione in px (`button_size`, 0 = nessun pulsante), niente nome del player. Titolo e artista seguono Main/Secondary text size. | `cards/MediaCover.svelte` (nuovo) |
 
 ## Build in locale (Mac)
 
