@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.4
+
+- `?diag` also shows the device screen size and this screen's name (set, or recognised automatically), to check why a screen doesn't answer `panagerry_navigate`.
+
 ## 0.42.3
 
 - **Echo screens name themselves.** With no name set, an Android screen shaped like an Echo is `spot` (1:1), `show5` (2:1) or `show8` (16:10), so `panagerry_navigate`, `panalume_notify` and the select entities work with nothing to set up. A name in the Layout tab or `?screen=` still wins. Computers, iPads and phones get no automatic name.

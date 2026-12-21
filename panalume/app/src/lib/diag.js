@@ -1,6 +1,7 @@
 // On-screen diagnostics for a device whose rendering looks wrong (open the page with ?diag).
 // Shows how this browser engine treats the colour syntaxes the stylesheet uses and how it
 // parsed the real rules of the Fan card, so no remote debugging is needed.
+import { screenName, autoScreenName } from './notify.svelte.js';
 export function runDiag() {
   const out = [];
   const log = (s) => out.push(s);
@@ -9,6 +10,8 @@ export function runDiag() {
 
   safe('UA', () => navigator.userAgent);
   safe('screen', () => `${innerWidth}x${innerHeight} dpr ${devicePixelRatio}`);
+  safe('device screen', () => `${screen.width}x${screen.height}`);
+  safe('screen name', () => `${screenName() || '(none)'}${autoScreenName ? ' (auto: ' + autoScreenName + ')' : ' (no auto name)'}`);
   safe('supports rgba(255,255,255,.06)', () => sup('background-color', 'rgba(255,255,255,.06)'));
   safe('supports #ffffff0f (hex8)', () => sup('background-color', '#ffffff0f'));
   safe('supports rgb(255 255 255 / 6%)', () => sup('background-color', 'rgb(255 255 255 / 6%)'));
