@@ -18,6 +18,7 @@
   import { param, setParentHash } from './lib/params.js';
   import { cards as cardTypes } from './lib/registry.js';
   import { reloadFromServer, startView, shownViews, viewOn, viewName, sidebarOn } from './lib/config.svelte.js';
+  import { nav } from './lib/navigate.svelte.js';
 
   let vw = $state(innerWidth);
   const autoDevice = detectDevice();
@@ -137,12 +138,14 @@
   // pop-up. For wall tablets: ?return=5 in the address, or this device's setting in the
   // Layout tab (the address wins, so kiosk apps that can't change the address still work).
   const returnParam = Number(param('return'));
-  const returnMins = () => (returnParam > 0 ? returnParam : Math.max(0, Number(app.config?.layouts[app.device]?.return_mins) || 0));
+  // A view sent by Home Assistant (panagerry_navigate) with its own return_mins uses that
+  // while it's on screen (0 = stays); going back still goes to this screen's own home view.
+  const returnMins = () => (nav.view && nav.view === app.view && nav.mins != null ? nav.mins : returnParam > 0 ? returnParam : Math.max(0, Number(app.config?.layouts[app.device]?.return_mins) || 0));
   let lastTouch = Date.now();
   for (const ev of ['pointerdown', 'keydown', 'wheel']) addEventListener(ev, () => (lastTouch = Date.now()), { capture: true, passive: true });
   setInterval(() => {
     const mins = returnMins();
-    if (!mins || !app.config || app.editing || Date.now() - lastTouch < mins * 60e3) return;
+    if (!mins || !app.config || app.editing || Date.now() - Math.max(lastTouch, nav.at) < mins * 60e3) return;
     app.popup = null;
     const home = startView();
     if (home && app.view !== home) setView(home);
@@ -152,7 +155,7 @@
   // false), e.g. from a bookmark: go to this screen's own view instead.
   $effect(() => {
     if (!app.config || app.editing) return;
-    if (viewOn(app.config.views.find((v) => v.id === app.view)) === false) { const home = startView(); if (home && home !== app.view) setView(home); }
+    if (app.view !== nav.view && viewOn(app.config.views.find((v) => v.id === app.view)) === false) { const home = startView(); if (home && home !== app.view) setView(home); }
   });
 
   // Keep the current view in Home Assistant's address bar (…/panalume#energy) for bookmarks and links.

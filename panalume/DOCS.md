@@ -12,6 +12,21 @@ Open **Panalume** in the HA sidebar. Press the faint pencil (top-right) or **E**
 
 Config is stored in the app's `/data/dashboard.json` (Layout → Export for a backup).
 
+## Change a screen's view from Home Assistant (Panagerry)
+
+Name each screen (Layout → This screen's name, or `?screen=show8` in the address), then fire an event from an automation:
+
+```yaml
+actions:
+  - event: panagerry_navigate
+    event_data:
+      screen: show8        # a name, a list, or leave out / all for every screen
+      view: TC CASA        # id or name; home = this screen's own home view
+      return_mins: 2       # optional; 0 = stay
+```
+
+With Home Assistant's MQTT integration set up, each named screen also gets `select.panagerry_<screen>_view`.
+
 ## Energy cards
 
 Added from **Add → Energy**; entities are auto-detected for the myenergi integration (editable after).

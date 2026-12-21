@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.42.2
+
+- **Change a screen's view from Home Assistant, in place.** A `panagerry_navigate` event (`screen`: a name, a list, or all; `view`: id or name, or `home`; optional `return_mins`, `0` = stay) switches the view on an open screen with no reload and no second page on top. Going back after the idle time always goes to that screen's own home view, never to the view that was sent. Missing views are ignored and logged in the browser console.
+- **Screen name from the address:** `?screen=show8` does the same as the Layout tab's screen name and wins (also for `panalume_notify`).
+- **`select.panagerry_<screen>_view` entities** when Home Assistant has MQTT: options are the views, the state is the view on screen, and picking one changes it. The add-on uses Home Assistant's own MQTT integration (`mqtt.publish` / `mqtt/subscribe`), so there's no broker to configure. Screens not seen for 30 days are removed.
+
 ## 0.42.1
 
 - **Merged with Panalume 0.42.0** (banners from Home Assistant, Activity, Time picker, Chips, Weather alerts, Air quality, Daylight milestones, Tibber and more, see the 0.41.0 / 0.42.0 notes below). The fork still builds the add-on on your machine from its own `Dockerfile` (upstream's pre-built image is not used) and keeps no Octopus support, one layout for every screen, boards with a target screen, the Wind rose, Slider Min / Max and the Echo Show rendering fix.

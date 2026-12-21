@@ -9,6 +9,7 @@ import crypto from 'node:crypto';
 import { WebSocketServer, WebSocket } from 'ws';
 import * as mdi from '@mdi/js';
 import { fusionDashboard } from './fusion.js';
+import { startScreens } from './screens.js';
 
 const PORT = Number(process.env.PORT || 8099);
 const SUP = process.env.SUPERVISOR_TOKEN;
@@ -224,6 +225,7 @@ const wss = new WebSocketServer({ noServer: true, perMessageDeflate: true });
 // it) and which build is running (so screens reload after an add-on update).
 const BUILD = fs.existsSync(path.join(DIST, 'index.html')) ? crypto.createHash('sha1').update(fs.readFileSync(path.join(DIST, 'index.html'))).digest('hex').slice(0, 12) : 'dev';
 const live = new WebSocketServer({ noServer: true });
+const screens = startScreens({ haUrl: HA_URL, token: TOKEN, dataDir: DATA });
 function broadcast(msg) {
   const data = JSON.stringify(msg);
   for (const c of live.clients) if (c.readyState === WebSocket.OPEN) c.send(data);
@@ -329,7 +331,15 @@ server.on('upgrade', (req, socket, head) => {
     return cams.handleUpgrade(req, socket, head, (ws) => camStream(ws, entity));
   }
   if (req.url.split('?')[0].endsWith('/api/live')) {
-    return live.handleUpgrade(req, socket, head, (ws) => ws.send(JSON.stringify({ type: 'hello', build: BUILD })));
+    return live.handleUpgrade(req, socket, head, (ws) => {
+      ws.send(JSON.stringify({ type: 'hello', build: BUILD }));
+      // Panagerry: a named screen says which view it shows (select entities, screens.js).
+      ws.on('message', (d) => {
+        if (d.length > 32768) return;
+        try { const m = JSON.parse(d.toString()); if (m?.type === 'screen') screens.update(ws, m.screen); } catch {}
+      });
+      ws.on('close', () => screens.gone(ws));
+    });
   }
   if (!req.url.split('?')[0].endsWith('/api/websocket')) return socket.destroy();
   wss.handleUpgrade(req, socket, head, (client) => {

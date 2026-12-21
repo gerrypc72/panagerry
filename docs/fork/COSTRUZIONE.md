@@ -17,7 +17,9 @@ panalume/                 cartella dell'add-on (config.yaml, Dockerfile, DOCS.md
     src/cards/            una carta = un file .svelte (registrate in automatico da lib/registry.js)
     src/lib/config.svelte.js   modello della dashboard (viste, layout, schermi di destinazione)
     src/components/Stage.svelte  canvas e scala; Editor.svelte  pannelli di modifica
+    src/lib/navigate.svelte.js  evento panagerry_navigate e report dello schermo all'add-on
     server/index.js       server (config in DATA_DIR/dashboard.json, proxy verso HA)
+    server/screens.js     entità select per schermo via MQTT di HA (DATA_DIR/screens.json)
 repository.yaml           intestazione del repo di add-on
 docs/fork/                questi documenti
 ```
@@ -37,6 +39,7 @@ docs/fork/                questi documenti
 | 0.40.2 | **Fix:** una carta aggiunta su una board con schermo proprio compariva due volte (`editLayouts()` in `config.svelte.js` usa ogni insieme di posizionamenti una volta). | `lib/config.svelte.js` |
 | 0.40.3 | **Carta Slider con Min e Max** (campi `min`/`max`); Slider: riempimento limitato a 0–100 %, scatti contati dal minimo. | `cards/Number.svelte`, `components/Slider.svelte` |
 | 0.42.1 | **Merge di Panalume 0.42.0** (banner `panalume_notify`, Activity, Time picker, Chips, Weather alerts, Air quality, Daylight milestones, Tibber, nomi come HA 2026.11, viste per utente/schermo, ecc.). **Linear gauge con bande di colore** (`0 red, 20 orange, 40 green`, anche disegnate sulla barra). **Dimensioni testo separate:** nello stile di ogni carta, "Main text size" e "Secondary text size" (`fontSecondary` → `--sec-size`, regola globale in `app.css` su `small`, `.state`, `.sub`, `.dim`, `.hint`…). Conflitti risolti: README, CHANGELOG, config.yaml, config.svelte.js (`detectDevice` resta `'tablet'`), Editor.svelte; `EnergyToday` resta eliminata. | `cards/LinearGauge.svelte`, `components/CardFrame.svelte`, `components/Editor.svelte`, `app.css` |
+| 0.42.2 | **Cambio view da HA, per schermo, sul posto:** evento `panagerry_navigate` (`screen`, `view`/`home`, `return_mins`), ritorno sempre alla home dello schermo; nome schermo anche da `?screen=`; entità `select.panagerry_<schermo>_view` via MQTT di HA (discovery con `mqtt.publish`, comandi con `mqtt/subscribe`, nessuna credenziale broker). Uso e prove in [NAVIGAZIONE.md](NAVIGAZIONE.md). | `lib/navigate.svelte.js` (nuovo), `lib/notify.svelte.js`, `lib/live.js`, `App.svelte`, `components/Editor.svelte`, `server/screens.js` (nuovo), `server/index.js` |
 
 ## Build in locale (Mac)
 

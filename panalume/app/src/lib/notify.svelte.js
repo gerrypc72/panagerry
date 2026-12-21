@@ -17,16 +17,23 @@
 //
 // Every screen shows it over whatever view is open; messages that arrive together queue.
 import { subscribe, me } from './ha.svelte.js';
+import { param } from './params.js';
 
 export const banner = $state({ current: null, queue: [] });
 // Bumped when a banner arrives, so the screensaver gets out of the way.
 export const attention = $state({ at: 0 });
 
-// This screen's own name for messages, kept in this browser only.
+// This screen's own name for messages and navigation, kept in this browser only.
+// ?screen=show8 in the address does the same and wins (for kiosk apps where the
+// Layout tab is out of reach). Reactive, so the Home Assistant select entity
+// (see navigate.svelte.js) follows a rename at once.
+const named = $state({ v: (() => { try { return localStorage.getItem('hd-screen-name') || ''; } catch { return ''; } })() });
+const fromUrl = (param('screen') || '').trim();
 export function screenName() {
-  try { return localStorage.getItem('hd-screen-name') || ''; } catch { return ''; }
+  return fromUrl || named.v;
 }
 export function setScreenName(v) {
+  named.v = v || '';
   try { v ? localStorage.setItem('hd-screen-name', v) : localStorage.removeItem('hd-screen-name'); } catch {}
 }
 

@@ -64,4 +64,7 @@ Dopo il merge:
 - **Se il repo è pubblico e l'add-on è installato da repository:** dopo il push su `main` con la versione aumentata, in HA basta Controlla aggiornamenti (o `ha store reload`) e Aggiorna; il passo `rsync` non serve. Se lo richiudi privato, HA non vede più le novità finché non lo riapri.
 - **Repo privato e HA:** l'installazione da elenco repository richiederebbe un token nell'URL; per questo si usa la copia in `addons/`.
 - **Sincronizzazione repo:** in `HAVoiceLab` lo script `sync.sh` include anche `panagerry` (cartella sorella `~/voice/panagerry`).
+- **Navigazione per schermo (0.42.2):** file solo del fork `lib/navigate.svelte.js` e `server/screens.js`; nei merge controlla
+  che restino: l'import di `nav` e `returnMins`/`nav.at` in `App.svelte`, `reportScreen`/`sock` in `lib/live.js`,
+  `?screen=` in `screenName()` di `lib/notify.svelte.js`, il gestore dei messaggi del canale live e `startScreens` in `server/index.js`.
 - **Segreti:** nessun token nel repo; le prove usano `/tmp/ha_token.txt` fuori dal repo.
