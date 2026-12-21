@@ -78,6 +78,10 @@ Se in HA è configurata l'integrazione **MQTT**, l'add-on crea per ogni schermo 
 - **Opzioni:** i nomi delle view. Due view con lo stesso nome compaiono come `Nome (id)`.
 - **Stato:** la view che lo schermo mostra in quel momento, riportata dal frontend.
 - **Disponibilità:** online finché lo schermo è collegato; offline 20 s dopo che si è scollegato.
+- **Stato (dalla 0.42.5):** nello stesso dispositivo ci sono anche
+  - `sensor.panagerry_<schermo>_current_view`: la view mostrata, con storico, utile in condizioni e logbook;
+  - `binary_sensor.panagerry_<schermo>_connected`: connettività, nella sezione diagnostica; va off 20 s dopo che lo schermo si scollega
+    e, a differenza delle altre due entità, non diventa mai non disponibile.
 - **Scegliere un'opzione** (a mano o con `select.select_option`) ha lo stesso effetto dell'evento.
   L'add-on scatena `panagerry_navigate` con `screen`, `view` e `exact: true`: con `exact`, una view chiamata "home" è quella view e non la parola chiave.
   Per un `return_mins` diverso da quello del layout, usa l'evento.

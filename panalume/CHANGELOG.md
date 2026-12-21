@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.5
+
+- **Screen status in Home Assistant.** Next to the View select, each named screen's device now has **Current view** (`sensor.panagerry_<screen>_current_view`, the view on screen, with history) and **Connected** (`binary_sensor.panagerry_<screen>_connected`, connectivity, diagnostic: off 20 s after the screen drops).
+
 ## 0.42.4
 
 - `?diag` also shows the device screen size and this screen's name (set, or recognised automatically), to check why a screen doesn't answer `panagerry_navigate`.

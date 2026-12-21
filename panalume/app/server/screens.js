@@ -54,6 +54,7 @@ export function startScreens({ haUrl, token, dataDir }) {
     const s = known[slug];
     if (!s || !s.views?.length) return;
     const base = `${PREFIX}/${slug}`;
+    const device = { identifiers: [`${PREFIX}_${slug}`], name: `Panagerry ${slug}`, manufacturer: 'Panagerry', model: `Screen "${s.name}"` };
     publish(`${DISCOVERY}/select/${PREFIX}_${slug}/view/config`, JSON.stringify({
       name: 'View',
       unique_id: `${PREFIX}_${slug}_view`,
@@ -62,7 +63,27 @@ export function startScreens({ haUrl, token, dataDir }) {
       command_topic: `${base}/view/set`,
       state_topic: `${base}/view`,
       availability_topic: `${base}/available`,
-      device: { identifiers: [`${PREFIX}_${slug}`], name: `Panagerry ${slug}`, manufacturer: 'Panagerry', model: `Screen "${s.name}"` },
+      device,
+    }));
+    // Status: the view on screen as a sensor (for history, the logbook and conditions),
+    // and whether the screen is connected (diagnostic, never unavailable itself).
+    publish(`${DISCOVERY}/sensor/${PREFIX}_${slug}/current_view/config`, JSON.stringify({
+      name: 'Current view',
+      unique_id: `${PREFIX}_${slug}_current_view`,
+      icon: 'mdi:monitor-dashboard',
+      state_topic: `${base}/view`,
+      availability_topic: `${base}/available`,
+      device,
+    }));
+    publish(`${DISCOVERY}/binary_sensor/${PREFIX}_${slug}/connected/config`, JSON.stringify({
+      name: 'Connected',
+      unique_id: `${PREFIX}_${slug}_connected`,
+      device_class: 'connectivity',
+      entity_category: 'diagnostic',
+      state_topic: `${base}/available`,
+      payload_on: 'online',
+      payload_off: 'offline',
+      device,
     }));
     if (s.view && s.views.includes(s.view)) publish(`${base}/view`, s.view);
     availability(slug);
@@ -77,7 +98,8 @@ export function startScreens({ haUrl, token, dataDir }) {
 
   // Empty retained messages take the entity (and its old state) out of Home Assistant.
   function forget(slug) {
-    for (const t of [`${DISCOVERY}/select/${PREFIX}_${slug}/view/config`, `${PREFIX}/${slug}/view`, `${PREFIX}/${slug}/available`]) publish(t, '');
+    for (const t of [`${DISCOVERY}/select/${PREFIX}_${slug}/view/config`, `${DISCOVERY}/sensor/${PREFIX}_${slug}/current_view/config`,
+      `${DISCOVERY}/binary_sensor/${PREFIX}_${slug}/connected/config`, `${PREFIX}/${slug}/view`, `${PREFIX}/${slug}/available`]) publish(t, '');
     delete known[slug];
     saveKnown();
     console.log(`Screens: forgot "${slug}" (not seen for 30 days)`);
