@@ -27,6 +27,10 @@ actions:
 
 With Home Assistant's MQTT integration set up, each named screen also gets `select.panagerry_<screen>_view`.
 
+## Alarms on a Kiosk Satellite kiosk (Panagerry)
+
+The **Alarm clock (Kiosk)** card shows and changes the alarms of a [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) kiosk. They ring on the kiosk itself, so a network or Home Assistant outage at night doesn't stop them; only setting or changing one needs the network. Requirements: the kiosk's Home Assistant token belongs to an administrator. Put the kiosk's device name or ESPHome name (or part of it) in the card's **Kiosk** field, or leave it blank to use this screen's name. **Clock & date → Show the alarms that are on** lists them under the time.
+
 ## Energy cards
 
 Added from **Add → Energy**; entities are auto-detected for the myenergi integration (editable after).

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.42.8
+
+- **Alarm clock (Kiosk) card.** Lists, switches on and off, adds, changes and deletes the alarms of a Kiosk Satellite kiosk. The alarms live on the kiosk and ring there even with no network or Home Assistant; Panagerry talks to it through Home Assistant events (`kiosk_satellite_alarm` / `kiosk_satellite_alarm_result`, the same ones as Kiosk Satellite's alarms script, no script needed) and refreshes when the kiosk reports a change (`esphome.kiosk_satellite_alarm`). The kiosk is named in the card, or it is this screen's name (`show8` finds "Echo Show 8"). The kiosk's Home Assistant token must be an administrator's. A button opens the kiosk's own alarm screen (`ks://alarms`) for tone, music and sunrise.
+- **Clock & date shows the alarms that are on** (new option): the switched-on alarms of the kiosk, soonest first, with their labels. The last list is kept in the browser.
+
 ## 0.42.7
 
 - **Zoom while editing.** A board with its own screen (Echo Show 5 portrait, Spot…) is no longer blown up to the full width while you edit it: it opens whole, frame and any card left below or beside it included. The toolbar has zoom out, zoom in and the zoom in use (tap it to see the whole view again). Each view starts at the automatic zoom; outside edit mode nothing changes.

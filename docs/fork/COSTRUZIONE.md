@@ -19,6 +19,7 @@ panalume/                 cartella dell'add-on (config.yaml, Dockerfile, DOCS.md
     src/components/Stage.svelte  canvas e scala; Editor.svelte  pannelli di modifica
     src/lib/navigate.svelte.js  evento panagerry_navigate e report dello schermo all'add-on
     server/index.js       server (config in DATA_DIR/dashboard.json, proxy verso HA)
+    src/lib/kioskAlarms.svelte.js  sveglie del kiosk Kiosk Satellite via eventi HA (card Sveglia e Clock)
     server/screens.js     entità select per schermo via MQTT di HA (DATA_DIR/screens.json)
 repository.yaml           intestazione del repo di add-on
 docs/fork/                questi documenti
@@ -45,6 +46,7 @@ docs/fork/                questi documenti
 | 0.42.5 | **Stato schermo in HA:** sullo stesso dispositivo MQTT, `sensor.panagerry_<schermo>_current_view` e `binary_sensor.panagerry_<schermo>_connected` (connectivity, diagnostica). | `server/screens.js` |
 | 0.42.6 | **Carta Media cover** (`media-cover`): copertina a tutta carta (nitida o sfocata), titolo (1–4 righe) e artista in basso o in alto, solo play/pausa in basso a destra con dimensione in px (`button_size`, 0 = nessun pulsante), niente nome del player. Titolo e artista seguono Main/Secondary text size. | `cards/MediaCover.svelte` (nuovo) |
 | 0.42.7 | **Zoom in modifica:** le board con schermo proprio si aprono intere (cornice e carte fuori cornice), non più ingrandite a tutta larghezza; nella barra di modifica zoom −/+ e percentuale (tocca = vedi tutta la view). `app.editZoom`/`editScale`/`editFitScale`; solo in modifica. | `components/Stage.svelte`, `App.svelte`, `lib/config.svelte.js` |
+| 0.42.8 | **Sveglie Kiosk Satellite:** card `kiosk-alarms` (elenco, on/off, nuova, modifica = delete + set, elimina, pulsante `ks://alarms`) e opzione `alarms` nella Clock (sveglie attive, prima la più vicina). Eventi `kiosk_satellite_alarm` → `kiosk_satellite_alarm_result` (formato di `AlarmRequests` di Kiosk Satellite), refresh su `esphome.kiosk_satellite_alarm`, ogni 15 min e alla riconnessione; ultimo elenco in localStorage `hd-kiosk-alarms`. Kiosk = campo della card o nome schermo (confronto "contiene" su device name / ESPHome name). | `lib/kioskAlarms.svelte.js` (nuovo), `cards/KioskAlarms.svelte` (nuovo), `cards/Clock.svelte` |
 
 ## Build in locale (Mac)
 
