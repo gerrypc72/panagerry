@@ -2,7 +2,7 @@
 
 ## 0.42.8
 
-- **Alarm clock (Kiosk) card.** Lists, switches on and off, adds, changes and deletes the alarms of a Kiosk Satellite kiosk. The alarms live on the kiosk and ring there even with no network or Home Assistant; Panagerry talks to it through Home Assistant events (`kiosk_satellite_alarm` / `kiosk_satellite_alarm_result`, the same ones as Kiosk Satellite's alarms script, no script needed) and refreshes when the kiosk reports a change (`esphome.kiosk_satellite_alarm`). The kiosk is named in the card, or it is this screen's name (`show8` finds "Echo Show 8"). The kiosk's Home Assistant token must be an administrator's. A button opens the kiosk's own alarm screen (`ks://alarms`) for tone, music and sunrise.
+- **Alarm clock (Kiosk) card.** Lists, switches on and off, adds, changes and deletes the alarms of a Kiosk Satellite kiosk. The alarms live on the kiosk and ring there even with no network or Home Assistant; Panagerry talks to it through Home Assistant events (`kiosk_satellite_alarm` / `kiosk_satellite_alarm_result`, the same ones as Kiosk Satellite's alarms script, no script needed) and refreshes when the kiosk reports a change (`esphome.kiosk_satellite_alarm`). The kiosk is named in the card, or it is this screen's name (`show8` finds "Echo Show 8"). The kiosk's Home Assistant token must be an administrator's. A button opens the kiosk's own alarm screen (`ks://alarms`) for tone and music.
 - **Clock & date shows the alarms that are on** (new option): the switched-on alarms of the kiosk, soonest first, with their labels. The last list is kept in the browser.
 
 ## 0.42.7

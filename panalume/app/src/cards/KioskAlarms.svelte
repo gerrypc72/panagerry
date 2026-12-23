@@ -7,7 +7,7 @@
       { key: 'kiosk', label: 'Kiosk', type: 'text', placeholder: "this screen's name, e.g. show8",
         hint: "The Kiosk Satellite kiosk whose alarms these are: its device name or ESPHome name, or part of it (\"show8\" finds \"Echo Show 8\"). Blank = this screen's name. The alarms ring on the kiosk itself, with no network or Home Assistant. The kiosk's Home Assistant token must be an administrator's." },
       { key: 'name', label: 'Title', type: 'text', placeholder: 'Alarms' },
-      { key: 'native', label: "Button for the kiosk's own alarm screen", type: 'bool', hint: 'Opens ks://alarms on the kiosk: tone, music, sunrise and the other settings.' },
+      { key: 'native', label: "Button for the kiosk's own alarm screen", type: 'bool', hint: 'Opens ks://alarms on the kiosk: tone, music and the other settings.' },
     ],
   };
 </script>
