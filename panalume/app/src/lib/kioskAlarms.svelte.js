@@ -5,6 +5,7 @@
 // and the kiosk named in `kiosk` answers with `kiosk_satellite_alarm_result` {id, ok, ...}.
 // `esphome.kiosk_satellite_alarm` says an alarm changed or rang, so the lists refresh then.
 // The kiosk only listens with an administrator's token (Kiosk Satellite's rule).
+import { untrack } from 'svelte';
 import { SvelteMap } from 'svelte/reactivity';
 import { send, subscribe, onConnect } from './ha.svelte.js';
 import { screenName } from './notify.svelte.js';
@@ -73,12 +74,17 @@ export async function change(kiosk, action, data) {
 
 // Kiosks some card on this page shows, with how many cards show each.
 const wanted = new Map();
-/** A card shows this kiosk's alarms: keep its list loaded. Returns the release function. */
+/** A card shows this kiosk's alarms: keep its list loaded. Returns the release function.
+ *  Cards call this inside an $effect, and refresh() writes the entry read here: untracked, or
+ *  the effect would run again on every answer, and with no connection (requests fail at once)
+ *  loop for ever and freeze the page. onConnect below loads the list once connected. */
 export function follow(kiosk) {
   if (!kiosk) return () => {};
   wanted.set(kiosk, (wanted.get(kiosk) || 0) + 1);
-  const e = kioskAlarms.get(kiosk);
-  if (!e || (!e.loading && Date.now() - e.at > 60000)) refresh(kiosk);
+  untrack(() => {
+    const e = kioskAlarms.get(kiosk);
+    if (!e || (!e.loading && Date.now() - e.at > 60000)) refresh(kiosk);
+  });
   return () => {
     const n = (wanted.get(kiosk) || 1) - 1;
     n ? wanted.set(kiosk, n) : wanted.delete(kiosk);

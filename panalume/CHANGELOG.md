@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.9
+
+- **Fix: the page froze with kiosk alarms on it.** With *Show the alarms that are on* in Clock & date, or an Alarm clock (Kiosk) card, a page opened or left without a connection to Home Assistant asked for the alarms again and again without a pause, and hung for good. It now asks once, and again when the connection is back.
+
 ## 0.42.8
 
 - **Alarm clock (Kiosk) card.** Lists, switches on and off, adds, changes and deletes the alarms of a Kiosk Satellite kiosk. The alarms live on the kiosk and ring there even with no network or Home Assistant; Panagerry talks to it through Home Assistant events (`kiosk_satellite_alarm` / `kiosk_satellite_alarm_result`, the same ones as Kiosk Satellite's alarms script, no script needed) and refreshes when the kiosk reports a change (`esphome.kiosk_satellite_alarm`). The kiosk is named in the card, or it is this screen's name (`show8` finds "Echo Show 8"). The kiosk's Home Assistant token must be an administrator's. A button opens the kiosk's own alarm screen (`ks://alarms`) for tone and music.
