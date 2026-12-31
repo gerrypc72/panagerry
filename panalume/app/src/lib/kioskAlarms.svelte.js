@@ -10,23 +10,31 @@ import { SvelteMap } from 'svelte/reactivity';
 import { send, subscribe, onConnect } from './ha.svelte.js';
 import { screenName } from './notify.svelte.js';
 
-/** kiosk name (as asked) → { alarms, error, loading, at } */
+/** kiosk name (as asked) → { alarms, error, loading, at, name }; name = the kiosk's own name, from its answer */
 export const kioskAlarms = new SvelteMap();
 
 const CACHE = 'hd-kiosk-alarms';
 try {
-  for (const [k, v] of Object.entries(JSON.parse(localStorage.getItem(CACHE) || '{}'))) kioskAlarms.set(k, { alarms: v.alarms || [], error: '', loading: false, at: v.at || 0 });
+  for (const [k, v] of Object.entries(JSON.parse(localStorage.getItem(CACHE) || '{}'))) kioskAlarms.set(k, { alarms: v.alarms || [], error: '', loading: false, at: v.at || 0, name: v.name || '' });
 } catch {}
 function save() {
-  try { localStorage.setItem(CACHE, JSON.stringify(Object.fromEntries([...kioskAlarms].map(([k, v]) => [k, { alarms: v.alarms, at: v.at }])))); } catch {}
+  try { localStorage.setItem(CACHE, JSON.stringify(Object.fromEntries([...kioskAlarms].map(([k, v]) => [k, { alarms: v.alarms, at: v.at, name: v.name }])))); } catch {}
 }
 
 /** The kiosk a card means: its own setting, else this screen's name ("show8" finds "Echo Show 8"). */
 export const kioskOf = (props) => String(props?.kiosk || '').trim() || screenName() || '';
 
 const waiting = new Map();
+// Changes asked by any screen (this one, another, the alarms script): when the kiosk has
+// answered one, reload the lists shown here.
+const changing = new Set();
+subscribe({ type: 'subscribe_events', event_type: 'kiosk_satellite_alarm' }, (ev) => {
+  const d = ev?.data || {};
+  if (d.id && d.action !== 'list') changing.add(d.id);
+});
 subscribe({ type: 'subscribe_events', event_type: 'kiosk_satellite_alarm_result' }, (ev) => {
   const d = ev?.data || {};
+  if (changing.delete(d.id)) refreshAll(100);
   const w = waiting.get(d.id);
   if (!w) return;
   waiting.delete(d.id);
@@ -48,7 +56,7 @@ export function ask(kiosk, action, data = {}) {
   });
 }
 
-const entry = (k) => kioskAlarms.get(k) || { alarms: [], error: '', loading: false, at: 0 };
+const entry = (k) => kioskAlarms.get(k) || { alarms: [], error: '', loading: false, at: 0, name: '' };
 
 /** Reload one kiosk's list. */
 export async function refresh(kiosk) {
@@ -57,7 +65,10 @@ export async function refresh(kiosk) {
   try {
     const r = await ask(kiosk, 'list');
     if (r.ok === false) throw new Error(r.error || 'failed');
-    kioskAlarms.set(kiosk, { alarms: r.alarms || [], error: '', loading: false, at: Date.now() });
+    const fresh = { alarms: r.alarms || [], error: '', loading: false, at: Date.now(), name: r.kiosk || '' };
+    kioskAlarms.set(kiosk, fresh);
+    // Cards may call the same kiosk by different names ("Show8", "Echo Show 8 Kiosk"): one list for all.
+    if (fresh.name) for (const [k, v] of [...kioskAlarms]) if (k !== kiosk && v.name === fresh.name) kioskAlarms.set(k, { ...fresh, loading: v.loading });
     save();
   } catch (e) {
     kioskAlarms.set(kiosk, { ...entry(kiosk), error: e.message || String(e), loading: false });
@@ -82,8 +93,7 @@ export function follow(kiosk) {
   if (!kiosk) return () => {};
   wanted.set(kiosk, (wanted.get(kiosk) || 0) + 1);
   untrack(() => {
-    const e = kioskAlarms.get(kiosk);
-    if (!e || (!e.loading && Date.now() - e.at > 60000)) refresh(kiosk);
+    if (!kioskAlarms.get(kiosk)?.loading) refresh(kiosk);
   });
   return () => {
     const n = (wanted.get(kiosk) || 1) - 1;
