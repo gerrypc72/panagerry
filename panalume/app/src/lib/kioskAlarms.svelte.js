@@ -7,11 +7,21 @@
 // The kiosk only listens with an administrator's token (Kiosk Satellite's rule).
 import { untrack } from 'svelte';
 import { SvelteMap } from 'svelte/reactivity';
-import { send, subscribe, onConnect } from './ha.svelte.js';
+import { send, subscribe, onConnect, conn } from './ha.svelte.js';
 import { screenName } from './notify.svelte.js';
 
 /** kiosk name (as asked) → { alarms, error, loading, at, name }; name = the kiosk's own name, from its answer */
 export const kioskAlarms = new SvelteMap();
+
+/** This page is open in the Kiosk Satellite app, the only place where ks:// links do anything.
+ *  The app gives pages a `kioskSatellite` object; inside Home Assistant we are a frame, and it
+ *  may be on Home Assistant's page only (same origin through ingress, so it can be read). */
+export const inKioskApp = (() => {
+  for (const w of [() => window, () => window.parent, () => window.top]) {
+    try { if (w().kioskSatellite) return true; } catch {}
+  }
+  return false;
+})();
 
 const CACHE = 'hd-kiosk-alarms';
 try {
@@ -93,7 +103,7 @@ export function follow(kiosk) {
   if (!kiosk) return () => {};
   wanted.set(kiosk, (wanted.get(kiosk) || 0) + 1);
   untrack(() => {
-    if (!kioskAlarms.get(kiosk)?.loading) refresh(kiosk);
+    if (conn.connected && !kioskAlarms.get(kiosk)?.loading) refresh(kiosk); // not connected yet: onConnect asks
   });
   return () => {
     const n = (wanted.get(kiosk) || 1) - 1;

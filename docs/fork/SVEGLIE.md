@@ -12,7 +12,9 @@ Panagerry le legge e le cambia tramite eventi di HA; la rete serve solo per impo
 ## Card
 
 - **Alarm clock (Kiosk)**: elenco con interruttore, `+` per una nuova (ora, giorni, etichetta), tocco sull'ora per
-  modificarla o eliminarla, ⚙ apre la schermata sveglie del kiosk (`ks://alarms`: suoneria, musica).
+  modificarla o eliminarla, ⚙ apre la schermata sveglie del kiosk (`ks://alarms`: suoneria, musica) e si vede solo
+  nell'app Kiosk Satellite (riconosciuta da `window.kioskSatellite`, anche sulla pagina HA che contiene l'iframe).
+  La freccia di ricarica compare solo se il kiosk non risponde.
 - **Clock & date** → *Show the alarms that are on*: sotto l'ora le sveglie attive, prima la più vicina
   (*Alarms shown at most*, predefinito 3).
 

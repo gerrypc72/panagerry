@@ -7,7 +7,7 @@
       { key: 'kiosk', label: 'Kiosk', type: 'text', placeholder: "this screen's name, e.g. show8",
         hint: "The Kiosk Satellite kiosk whose alarms these are: its device name or ESPHome name, or part of it (\"show8\" finds \"Echo Show 8\"). Blank = this screen's name. The alarms ring on the kiosk itself, with no network or Home Assistant. The kiosk's Home Assistant token must be an administrator's." },
       { key: 'name', label: 'Title', type: 'text', placeholder: 'Alarms' },
-      { key: 'native', label: "Button for the kiosk's own alarm screen", type: 'bool', hint: 'Opens ks://alarms on the kiosk: tone, music and the other settings.' },
+      { key: 'native', label: "Button for the kiosk's own alarm screen", type: 'bool', hint: 'Opens ks://alarms: tone, music and the other settings. Shown only on screens running the Kiosk Satellite app, where the link works.' },
     ],
   };
 </script>
@@ -20,7 +20,7 @@
   import { t } from '../lib/tpl.js';
   import { toast } from '../lib/ha.svelte.js';
   import { app } from '../lib/config.svelte.js';
-  import { kioskAlarms, kioskOf, follow, refresh, change, daysText, DAYS, nextRing } from '../lib/kioskAlarms.svelte.js';
+  import { kioskAlarms, kioskOf, follow, refresh, change, daysText, DAYS, nextRing, inKioskApp } from '../lib/kioskAlarms.svelte.js';
   let { props } = $props();
 
   const kiosk = $derived(kioskOf(props));
@@ -68,11 +68,13 @@
   }
   const remove = () => run('delete', pick(form.old), () => (form = null));
 
+  // "tomorrow" in the page's language ("domani").
+  const tomorrow = (() => { try { return new Intl.RelativeTimeFormat([], { numeric: 'auto' }).format(1, 'day'); } catch { return '+1'; } })();
   const when = (a) => {
     const d = nextRing(a);
     if (!d || !a.on) return '';
     const days = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 864e5);
-    return days === 0 ? '' : days === 1 ? '+1' : d.toLocaleDateString([], { weekday: 'short' });
+    return days === 0 ? '' : days === 1 ? tomorrow : d.toLocaleDateString([], { weekday: 'short' });
   };
 </script>
 
@@ -80,8 +82,8 @@
   <div class="title">
     <Icon icon="mdi:alarm" />
     <span class="nm">{title}</span>
-    {#if props.native}<a class="b" data-stop href="ks://alarms" title="Kiosk alarms" aria-label="Kiosk alarms"><Icon icon="mdi:cog-outline" /></a>{/if}
-    <button class="b" data-stop onclick={() => refresh(kiosk)} title="Reload" aria-label="Reload" class:spin={st.loading}><Icon icon="mdi:refresh" /></button>
+    {#if props.native && (inKioskApp || app.editing)}<a class="b" data-stop href="ks://alarms" title="Kiosk alarms" aria-label="Kiosk alarms"><Icon icon="mdi:cog-outline" /></a>{/if}
+    {#if st.error}<button class="b" data-stop onclick={() => refresh(kiosk)} title="Try again" aria-label="Try again" class:spin={st.loading}><Icon icon="mdi:refresh" /></button>{/if}
     <button class="b add" data-stop onclick={() => open(null)} title="New alarm" aria-label="New alarm"><Icon icon="mdi:plus" /></button>
   </div>
 

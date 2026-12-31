@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.42.12
+
+- **Alarm clock (Kiosk): only the buttons that do something.** The gear (the kiosk's own alarm screen) is shown only on screens running the Kiosk Satellite app, and while editing. The reload arrow is shown only when the kiosk didn't answer; the list otherwise keeps itself up to date.
+- An alarm that rings tomorrow says *tomorrow*, in the page's language, instead of *+1*.
+
 ## 0.42.11
 
 - **Fix: a switched-off alarm stayed on Clock & date.** The clock kept its old list when it called the kiosk by another name than the Alarm clock card, or when it had been loaded less than a minute before. Cards for the same kiosk now share one list, it is read again each time a card appears, and a change made on one screen reaches the others.

@@ -50,6 +50,7 @@ docs/fork/                questi documenti
 | 0.42.9 | **Correzione blocco pagina con le sveglie:** `follow()` leggeva e riscriveva `kioskAlarms` dentro l'`$effect` delle card; senza connessione a HA la richiesta falliva subito e l'effect ripartiva all'infinito. Ora la lettura è in `untrack()`. | `lib/kioskAlarms.svelte.js` |
 | 0.42.10 | **Clock:** `alarm_size` (px, sveglie slegate dal Main text size), ora e sveglie centrate insieme. **Alarm clock (Kiosk):** misure in em. **Menu viste** (in alto a sinistra) nascosto solo da sidebar o carta Navigation, non più da un pulsante che apre una vista. | `cards/Clock.svelte`, `cards/KioskAlarms.svelte`, `App.svelte` |
 | 0.42.11 | **Sveglia spenta che restava nella Clock:** elenco condiviso tra i nomi dello stesso kiosk (nome vero preso dalla risposta), riletto a ogni comparsa della card e dopo ogni modifica fatta da qualunque schermo (ascolto di `kiosk_satellite_alarm`). | `lib/kioskAlarms.svelte.js` |
+| 0.42.12 | **Alarm clock (Kiosk):** ⚙ solo nell'app Kiosk Satellite (`inKioskApp`) o in modifica, freccia solo in caso di errore, "domani" al posto di "+1". | `lib/kioskAlarms.svelte.js`, `cards/KioskAlarms.svelte` |
 
 ## Build in locale (Mac)
 
