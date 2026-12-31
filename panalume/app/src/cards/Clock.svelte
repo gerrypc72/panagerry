@@ -11,6 +11,7 @@
       { key: 'alarms', label: 'Show the alarms that are on (Kiosk Satellite)', type: 'bool', hint: 'The alarms switched on in the Kiosk Satellite kiosk, soonest first. They ring on the kiosk with no network.' },
       { key: 'kiosk', label: 'Kiosk', type: 'text', placeholder: "this screen's name, e.g. show8", hint: 'Its device name or ESPHome name, or part of it. Blank = this screen\'s name.' },
       { key: 'alarm_count', label: 'Alarms shown at most', type: 'number', placeholder: '3' },
+      { key: 'alarm_size', label: 'Alarms text size (px)', type: 'number', placeholder: '20', hint: 'On its own: it doesn\'t follow the Main text size. Blank = 20.' },
     ],
   };
 </script>
@@ -35,15 +36,15 @@
   const date = $derived(now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' }));
 </script>
 
-<div class="clock">
+<div class="clock" class:al={ringing.length}>
   <div class="time">{time}</div>
   {#if props.date}<div class="date">{date}</div>{/if}
   {#if props.subtitle}<div class="date">{t(props.subtitle)}</div>{/if}
   {#if ringing.length}
-    <div class="alarms">
-      <Icon icon="mdi:alarm" />
+    <div class="alarms" style="font-size:{Number(props.alarm_size) > 0 ? Number(props.alarm_size) : 20}px"><div class="arow">
+      <Icon icon="mdi:alarm" size="1.15em" />
       {#each ringing as a}<span title={[a.label, daysText(a.days)].filter(Boolean).join(' · ')}>{a.time}{#if a.label}<small> {a.label}</small>{/if}</span>{/each}
-    </div>
+    </div></div>
   {/if}
 </div>
 
@@ -51,6 +52,12 @@
   .clock { height: 100%; display: flex; flex-direction: column; justify-content: center; }
   .time { font-size: 3.4em; font-weight: 300; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
   .date { color: var(--muted); margin-top: 6px; font-size: 1em; }
-  .alarms { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; margin-top: 6px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .alarms small { font-size: .8em; opacity: .8; margin-left: 4px; }
+  /* With alarms, time and alarms are centred together as one block. The digits are only
+     about .74em tall, in the middle of their line: a line that tight leaves no empty
+     space above and below them to push the block off centre. */
+  .al .time { line-height: .74; flex: none; }
+  .al .date { margin-top: .7em; }
+  .alarms { flex: none; margin-top: .5em; line-height: 1.1; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .arow { display: inline-flex; vertical-align: top; align-items: center; justify-content: inherit; gap: .15em .5em; flex-wrap: wrap; max-width: 100%; } /* inline: follows the card's Text align */
+  .alarms small { font-size: .8em !important; opacity: .8; margin-left: .2em; }
 </style>

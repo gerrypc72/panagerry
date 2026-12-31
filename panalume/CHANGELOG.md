@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.42.10
+
+- **Clock & date: alarms with their own size.** New *Alarms text size (px)*, separate from the Main text size (blank = 20). Time and alarms are now centred vertically together, as one block, and the alarms follow the card's Text align.
+- **Alarm clock (Kiosk): large text no longer breaks the layout.** The round buttons, days and form grow with the text size.
+- **Views menu on boards with a Home button.** The menu at the top left was hidden when any card's tap opened a view; now only a Navigation card (or the sidebar) replaces it.
+
 ## 0.42.9
 
 - **Fix: the page froze with kiosk alarms on it.** With *Show the alarms that are on* in Clock & date, or an Alarm clock (Kiosk) card, a page opened or left without a connection to Home Assistant asked for the alarms again and again without a pause, and hung for good. It now asks once, and again when the connection is back.

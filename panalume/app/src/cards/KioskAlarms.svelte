@@ -121,33 +121,34 @@
 </div>
 
 <style>
-  .ka { height: 100%; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-  .title { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  /* Sizes in em, so buttons and form grow with the card's text size. */
+  .ka { height: 100%; display: flex; flex-direction: column; gap: .6em; min-height: 0; }
+  .title { flex: none; display: flex; align-items: center; gap: .4em; font-weight: 600; }
   .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .b { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: inherit; display: grid; place-items: center; text-decoration: none; flex: none; }
+  .b { width: 1.9em; height: 1.9em; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: inherit; display: grid; place-items: center; text-decoration: none; flex: none; }
   .add { background: var(--accent); color: #fff; }
   .spin :global(svg) { animation: r 1s linear infinite; }
   @keyframes r { to { transform: rotate(360deg); } }
   .none { flex: 1; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: .9em; }
   .err { color: var(--muted); font-size: .75em; }
-  .list { display: flex; flex-direction: column; gap: 8px; overflow: auto; min-height: 0; }
-  .row { display: flex; align-items: center; gap: 10px; }
+  .list { display: flex; flex-direction: column; gap: .5em; overflow: auto; min-height: 0; }
+  .row { flex: none; display: flex; align-items: center; gap: .6em; }
   .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; background: none; border: 0; color: inherit; padding: 0; text-align: left; font: inherit; }
   .tm { font-size: 1.9em; font-weight: 300; line-height: 1.05; font-variant-numeric: tabular-nums; }
-  .tm small { font-size: .4em; margin-left: 6px; color: var(--muted); vertical-align: super; }
+  .tm small { font-size: .4em; margin-left: .4em; color: var(--muted); vertical-align: super; }
   .sub { color: var(--muted); font-size: .8em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .off .tm { color: var(--muted); }
-  .form { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: auto; }
-  .form input { font: inherit; color: inherit; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 6px 10px; }
-  .time { font-size: 2em !important; font-weight: 300; text-align: center; color-scheme: dark; }
-  .days { display: flex; gap: 4px; justify-content: space-between; }
-  .days button { flex: 1; aspect-ratio: 1; max-width: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: inherit; font: inherit; font-size: .85em; padding: 0; }
+  .form { display: flex; flex-direction: column; gap: .5em; min-height: 0; overflow: auto; }
+  .form input { font: inherit; color: inherit; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: .6em; padding: .35em .6em; flex: none; }
+  .form .time { font-size: 2em; font-weight: 300; line-height: 1.1; padding: .1em .3em; border-radius: .3em; text-align: center; color-scheme: dark; }
+  .days { flex: none; display: flex; gap: .25em; justify-content: space-between; }
+  .days button { flex: 1; aspect-ratio: 1; max-width: 2.65em; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: inherit; font: inherit; font-size: .85em; padding: 0; }
   .days button.on { background: var(--accent); color: #fff; }
   .hint { color: var(--muted); font-size: .75em; text-align: center; }
-  .acts { display: flex; gap: 6px; align-items: center; }
+  .acts { flex: none; display: flex; gap: .4em; align-items: center; }
   .sp { flex: 1; }
-  .acts button { border: 0; border-radius: 99px; padding: 6px 14px; background: rgba(255,255,255,.1); color: inherit; font: inherit; display: grid; place-items: center; }
+  .acts button { border: 0; border-radius: 99em; padding: .35em .9em; background: rgba(255,255,255,.1); color: inherit; font: inherit; display: grid; place-items: center; }
   .acts .ok { background: var(--accent); color: #fff; }
-  .acts .del { padding: 6px 10px; }
+  .acts .del { padding: .35em .6em; }
   .acts button:disabled { opacity: .5; }
 </style>

@@ -84,10 +84,11 @@
   // Pad for the iPad / iPhone screen edges ourselves instead of Home Assistant's grey strip.
   startSafeArea();
   // No sidebar and no Navigation card on this view: a small views menu instead,
-  // so there's always a way to switch views.
+  // so there's always a way to switch views. (Fork: a card whose tap opens one view,
+  // such as a Home button, doesn't hide it: it doesn't lead to the other views.)
   let viewsOpen = $state(false);
   let mineOpen = $state(false), mineReady = $state(false);
-  const needViews = $derived(!app.editing && app.config && shownViews().length > 1 && !sidebarOn(layout()) && !(layout().zones[app.view] || []).some((p) => app.config.cards[p.card]?.type === 'nav' || ['back', 'home', 'navigate'].includes(app.config.cards[p.card]?.tap?.action)));
+  const needViews = $derived(!app.editing && app.config && shownViews().length > 1 && !sidebarOn(layout()) && !(layout().zones[app.view] || []).some((p) => app.config.cards[p.card]?.type === 'nav'));
   // A dot on the closed views menu while any view has a badge up.
   const menuBadge = $derived(needViews ? shownViews().map(viewBadge).find(Boolean) : null);
   $effect(() => {
